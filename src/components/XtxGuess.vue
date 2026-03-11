@@ -12,6 +12,11 @@ const getHomeGoodsGuessData = async () => {
 
 }
 
+// 暴露接口给父组件
+defineExpose({
+    getMore: getHomeGoodsGuessData
+})
+
 onMounted(() => {
     getHomeGoodsGuessData()
 })

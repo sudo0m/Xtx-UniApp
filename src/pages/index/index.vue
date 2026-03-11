@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app';
 import { getHomeBannerAPI, getHomeCategoryAPI, getHomeHotMutliAPI, getHomeGoodsGuessLikeAPI } from '@/services/home'
 import type { BannerItem, CategoryItem, HotMutliItem } from '@/types/home'
+import type { XtxGuessInstance } from '@/types/component'
 
 import CustomeNavbar from './components/CustomeNavbar.vue';
 import CategoryPanel from './components/CategoryPanel.vue';
@@ -26,6 +27,14 @@ const getHomeHotMultiData = async () => {
 
 }
 
+// 获取 guesslike 实例
+const guessRef = ref<XtxGuessInstance>()
+// 滚到底部
+const onScrolltolower = () => {
+	guessRef.value?.getMore()
+
+}
+
 
 onLoad(() => {
 	getHomeBannerData()
@@ -37,7 +46,7 @@ onLoad(() => {
 <template>
 	<!-- 自定义导航栏 -->
 	<CustomeNavbar />
-	<scroll-view scroll-y class="scroll-view">
+	<scroll-view @scrolltolower="onScrolltolower" scroll-y class="scroll-view">
 		<!-- 轮播图 -->
 		<XtxSwiper :list="bannerList" />
 		<!-- 分类 -->
@@ -45,7 +54,7 @@ onLoad(() => {
 		<!-- 热门推荐 -->
 		<HotPanel :list="hotMultiList" />
 		<!-- 猜你喜欢 -->
-		<XtxGuess />
+		<XtxGuess ref="guessRef" />
 	</scroll-view>
 
 </template>
