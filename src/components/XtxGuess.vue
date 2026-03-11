@@ -38,8 +38,16 @@ const getHomeGoodsGuessData = async () => {
 
 }
 
+const resetData = () => {
+    params.page = 1
+    finish.value = false
+    goodsGuessLikeList
+
+}
+
 // 暴露接口给父组件
 defineExpose({
+    resetData,
     getMore: getHomeGoodsGuessData
 })
 

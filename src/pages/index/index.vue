@@ -43,8 +43,10 @@ const onRefresherrefresh = async () => {
 	// await getHomeBannerData()
 	// await getHomeCategoryData()
 	// await getHomeHotMultiData()
+	// 重置 guesslike 数据
+	guessRef.value?.resetData()
 	await Promise.all([getHomeBannerData(), getHomeCategoryData(), getHomeHotMultiData()])
-
+	guessRef.value?.getMore()
 	isTriggered.value = false
 }
 
