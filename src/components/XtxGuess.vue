@@ -2,13 +2,39 @@
 import { onMounted, ref } from 'vue'
 import { getHomeGoodsGuessLikeAPI } from '@/services/home'
 import type { GuessItem } from '@/types/home'
+import type { PageParams } from '@/types/global'
 
+
+const finish = ref(false)
+
+const params: Required<PageParams> = {
+    page: 1,
+    pageSize: 10
+}
 
 const goodsGuessLikeList = ref<GuessItem[]>([])
 
 const getHomeGoodsGuessData = async () => {
-    const res = await getHomeGoodsGuessLikeAPI()
-    goodsGuessLikeList.value = res.result.items
+
+    // 如果已经加载完成，则不再请求
+    if (finish.value) {
+
+        return uni.showToast({
+            title: '没有更多了',
+            icon: 'none'
+        })
+    }
+
+    const res = await getHomeGoodsGuessLikeAPI(params)
+    goodsGuessLikeList.value.push(...res.result.items)
+
+    if (params.page < res.result.pages) {
+        // 页码加1
+        params.page++
+    } else {
+        // 没有更多了
+        finish.value = true
+    }
 
 }
 
@@ -38,7 +64,7 @@ onMounted(() => {
             </view>
         </navigator>
     </view>
-    <view class="loading-text"> 正在加载... </view>
+    <view class="loading-text"> {{ finish ? '没有更多了' : '正在加载...' }} </view>
 </template>
 
 <style lang="scss">

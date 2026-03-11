@@ -1,5 +1,5 @@
 import type { BannerItem, CategoryItem, GuessItem, HotMutliItem } from '@/types/home'
-import type { PageResult } from '@/types/global'
+import type { PageResult, PageParams } from '@/types/global'
 import { http } from '@/utils/http'
 
 /**
@@ -34,16 +34,13 @@ export const getHomeHotMutliAPI = () => {
 
 /**
  * 猜你喜欢-小程序
- * @param page 页码默认值1
- * @param pageSize 页大小默认是10
  */
-export const getHomeGoodsGuessLikeAPI = (page = 1, pageSize = 10) => {
+export const getHomeGoodsGuessLikeAPI = (params?: PageParams) => {
 	return http<PageResult<GuessItem>>({
 		method: "GET",
 		url: '/home/goods/guessLike',
 		data: {
-			page,
-			pageSize,
+			...params
 		}
 	})
 }
