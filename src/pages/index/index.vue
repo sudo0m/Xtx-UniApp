@@ -35,6 +35,18 @@ const onScrolltolower = () => {
 
 }
 
+const isTriggered = ref(false)
+
+const onRefresherrefresh = async () => {
+	isTriggered.value = true
+	// 效率低，可以优化成并行请求
+	// await getHomeBannerData()
+	// await getHomeCategoryData()
+	// await getHomeHotMultiData()
+	await Promise.all([getHomeBannerData(), getHomeCategoryData(), getHomeHotMultiData()])
+
+	isTriggered.value = false
+}
 
 onLoad(() => {
 	getHomeBannerData()
@@ -46,7 +58,8 @@ onLoad(() => {
 <template>
 	<!-- 自定义导航栏 -->
 	<CustomeNavbar />
-	<scroll-view @scrolltolower="onScrolltolower" scroll-y class="scroll-view">
+	<scroll-view @scrolltolower="onScrolltolower" refresher-enabled :refresher-triggered="isTriggered"
+		@refresherrefresh="onRefresherrefresh" scroll-y class="scroll-view">
 		<!-- 轮播图 -->
 		<XtxSwiper :list="bannerList" />
 		<!-- 分类 -->
