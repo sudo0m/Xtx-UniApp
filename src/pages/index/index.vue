@@ -9,6 +9,8 @@ import CustomeNavbar from './components/CustomeNavbar.vue';
 import CategoryPanel from './components/CategoryPanel.vue';
 import HotPanel from './components/HotPanel.vue';
 
+import PageSkeleton from './components/PageSkeleton.vue';
+
 const bannerList = ref<BannerItem[]>([])
 const categoryList = ref<CategoryItem[]>([])
 const hotMultiList = ref<HotMutliItem[]>([])
@@ -49,11 +51,10 @@ const onRefresherrefresh = async () => {
 	guessRef.value?.getMore()
 	isTriggered.value = false
 }
-
-onLoad(() => {
-	getHomeBannerData()
-	getHomeCategoryData()
-	getHomeHotMultiData()
+const isLoading = ref(true)
+onLoad(async () => {
+	await Promise.all([getHomeBannerData(), getHomeCategoryData(), getHomeHotMultiData()])
+	isLoading.value = false
 })
 </script>
 
@@ -62,15 +63,19 @@ onLoad(() => {
 	<CustomeNavbar />
 	<scroll-view @scrolltolower="onScrolltolower" refresher-enabled :refresher-triggered="isTriggered"
 		@refresherrefresh="onRefresherrefresh" scroll-y class="scroll-view">
-		<!-- 轮播图 -->
-		<XtxSwiper :list="bannerList" />
-		<!-- 分类 -->
-		<CategoryPanel :list="categoryList" />
-		<!-- 热门推荐 -->
-		<HotPanel :list="hotMultiList" />
-		<!-- 猜你喜欢 -->
-		<XtxGuess ref="guessRef" />
+		<PageSkeleton v-if="isLoading" />
+		<template v-else>
+			<!-- 轮播图 -->
+			<XtxSwiper :list="bannerList" />
+			<!-- 分类 -->
+			<CategoryPanel :list="categoryList" />
+			<!-- 热门推荐 -->
+			<HotPanel :list="hotMultiList" />
+			<!-- 猜你喜欢 -->
+			<XtxGuess ref="guessRef" />
+		</template>
 	</scroll-view>
+
 
 </template>
 

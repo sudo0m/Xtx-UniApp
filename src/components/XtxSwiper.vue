@@ -3,14 +3,13 @@ import type { BannerItem } from '@/types/home';
 import { ref } from 'vue'
 
 const activeIndex = ref(0)
-const onChange = (ev)=>{
-	activeIndex.value = ev.detail.current
+const onChange = (ev) => {
+  activeIndex.value = ev.detail.current
 }
 
 const props = defineProps<{
-	list:BannerItem[]
+  list: BannerItem[]
 }>()
-console.log('子组件接收到的轮播图数据：', props.list);
 </script>
 
 <template>
@@ -18,22 +17,13 @@ console.log('子组件接收到的轮播图数据：', props.list);
     <swiper :circular="true" :autoplay="false" :interval="3000" @change="onChange">
       <swiper-item v-for="item in list" :key="item.id">
         <navigator url="/pages/index/index" hover-class="none" class="navigator">
-          <image
-            mode="aspectFill"
-            class="image"
-            :src="item.imgUrl"
-          ></image>
+          <image mode="aspectFill" class="image" :src="item.imgUrl"></image>
         </navigator>
       </swiper-item>
     </swiper>
     <!-- 指示点 -->
     <view class="indicator">
-      <text
-        v-for="(item, index) in list"
-        :key="item.id"
-        class="dot"
-        :class="{ active: index === activeIndex }"
-      ></text>
+      <text v-for="(item, index) in list" :key="item.id" class="dot" :class="{ active: index === activeIndex }"></text>
     </view>
   </view>
 </template>
@@ -46,6 +36,7 @@ console.log('子组件接收到的轮播图数据：', props.list);
   overflow: hidden;
   transform: translateY(0);
   background-color: #efefef;
+
   .indicator {
     position: absolute;
     left: 0;
@@ -53,6 +44,7 @@ console.log('子组件接收到的轮播图数据：', props.list);
     bottom: 16rpx;
     display: flex;
     justify-content: center;
+
     .dot {
       width: 30rpx;
       height: 6rpx;
@@ -60,10 +52,12 @@ console.log('子组件接收到的轮播图数据：', props.list);
       border-radius: 6rpx;
       background-color: rgba(255, 255, 255, 0.4);
     }
+
     .active {
       background-color: #fff;
     }
   }
+
   .navigator,
   .image {
     width: 100%;
