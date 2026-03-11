@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app';
-import CustomeNavbar from '@/components/CustomeNavbar.vue'
-import { getHomeBannerAPI, getHomeCategoryAPI, getHomeHotMutliAPI } from '@/services/home'
+import { getHomeBannerAPI, getHomeCategoryAPI, getHomeHotMutliAPI, getHomeGoodsGuessLikeAPI } from '@/services/home'
 import type { BannerItem, CategoryItem, HotMutliItem } from '@/types/home'
 
-import CategoryPanel from '@/components/CategoryPanel.vue';
-import HotPanel from '@/components/HotPanel.vue';
+import CustomeNavbar from './components/CustomeNavbar.vue';
+import CategoryPanel from './components/CategoryPanel.vue';
+import HotPanel from './components/HotPanel.vue';
 
 const bannerList = ref<BannerItem[]>([])
 const categoryList = ref<CategoryItem[]>([])
@@ -26,23 +26,41 @@ const getHomeHotMultiData = async () => {
 
 }
 
+
 onLoad(() => {
 	getHomeBannerData()
 	getHomeCategoryData()
 	getHomeHotMultiData()
-
 })
 </script>
 
 <template>
+	<!-- 自定义导航栏 -->
 	<CustomeNavbar />
-	<XtxSwiper :list="bannerList" />
-	<CategoryPanel :list="categoryList" />
-	<HotPanel :list="hotMultiList" />
+	<scroll-view scroll-y class="scroll-view">
+		<!-- 轮播图 -->
+		<XtxSwiper :list="bannerList" />
+		<!-- 分类 -->
+		<CategoryPanel :list="categoryList" />
+		<!-- 热门推荐 -->
+		<HotPanel :list="hotMultiList" />
+		<!-- 猜你喜欢 -->
+		<XtxGuess />
+	</scroll-view>
+
 </template>
 
 <style lang="scss">
 page {
 	background-color: #f7f7f7;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+
+}
+
+.scroll-view {
+	flex: 1;
+	min-height: 0;
 }
 </style>

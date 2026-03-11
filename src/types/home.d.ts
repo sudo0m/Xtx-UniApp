@@ -19,3 +19,12 @@ export type HotMutliItem = {
 	title: string,
 	type: string
 }
+
+export type GuessItem = {
+	decs: string,
+	id: string,
+	name: string,
+	orderNum: number,
+	picture: string,
+	price: number
+}

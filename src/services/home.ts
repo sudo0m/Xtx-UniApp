@@ -1,4 +1,5 @@
-import type { BannerItem, CategoryItem, HotMutliItem } from '@/types/home'
+import type { BannerItem, CategoryItem, GuessItem, HotMutliItem } from '@/types/home'
+import type { PageResult } from '@/types/global'
 import { http } from '@/utils/http'
 
 /**
@@ -22,9 +23,27 @@ export const getHomeCategoryAPI = () => {
 	})
 }
 
+// 首页-热门推荐-小程序
 export const getHomeHotMutliAPI = () => {
 	return http<HotMutliItem[]>({
 		method: "GET",
 		url: '/home/hot/mutli',
+	})
+}
+
+
+/**
+ * 猜你喜欢-小程序
+ * @param page 页码默认值1
+ * @param pageSize 页大小默认是10
+ */
+export const getHomeGoodsGuessLikeAPI = (page = 1, pageSize = 10) => {
+	return http<PageResult<GuessItem>>({
+		method: "GET",
+		url: '/home/goods/guessLike',
+		data: {
+			page,
+			pageSize,
+		}
 	})
 }

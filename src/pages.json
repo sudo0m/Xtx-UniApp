@@ -14,7 +14,7 @@
 			"path": "pages/index/index",
 			"style": {
 				"navigationStyle": "custom",
-				"navigationBarTextStyle": "white",	
+				"navigationBarTextStyle": "white",
 				"navigationBarTitleText": "首页"
 			}
 		},
@@ -40,12 +40,6 @@
 			"path": "pages/login/login",
 			"style": {
 				"navigationBarTitleText": "登录"
-			}
-		},
-		{
-			"path": "components/CustomeNavbar",
-			"style": {
-				"navigationBarTitleText": "自定义导航栏"
 			}
 		}
 	],
