@@ -10,3 +10,12 @@ export type CategoryItem = {
 	name: string,
 	icon: string
 }
+
+export type HotMutliItem = {
+	id: string,
+	alt: string,
+	pictures: string[],
+	target: string,
+	title: string,
+	type: string
+}

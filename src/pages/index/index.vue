@@ -2,13 +2,15 @@
 import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app';
 import CustomeNavbar from '@/components/CustomeNavbar.vue'
-import { getHomeBannerAPI, getHomeCategoryAPI } from '@/services/home'
-import type { BannerItem, CategoryItem } from '@/types/home'
+import { getHomeBannerAPI, getHomeCategoryAPI, getHomeHotMutliAPI } from '@/services/home'
+import type { BannerItem, CategoryItem, HotMutliItem } from '@/types/home'
 
 import CategoryPanel from '@/components/CategoryPanel.vue';
+import HotPanel from '@/components/HotPanel.vue';
 
 const bannerList = ref<BannerItem[]>([])
 const categoryList = ref<CategoryItem[]>([])
+const hotMultiList = ref<HotMutliItem[]>([])
 
 const getHomeBannerData = async () => {
 	const res = await getHomeBannerAPI()
@@ -16,14 +18,19 @@ const getHomeBannerData = async () => {
 }
 const getHomeCategoryData = async () => {
 	const res = await getHomeCategoryAPI()
-
 	categoryList.value = res.result
-	console.log(categoryList.value);
+}
+const getHomeHotMultiData = async () => {
+	const res = await getHomeHotMutliAPI()
+	hotMultiList.value = res.result
+
 }
 
 onLoad(() => {
 	getHomeBannerData()
 	getHomeCategoryData()
+	getHomeHotMultiData()
+
 })
 </script>
 
@@ -31,6 +38,7 @@ onLoad(() => {
 	<CustomeNavbar />
 	<XtxSwiper :list="bannerList" />
 	<CategoryPanel :list="categoryList" />
+	<HotPanel :list="hotMultiList" />
 </template>
 
 <style lang="scss">

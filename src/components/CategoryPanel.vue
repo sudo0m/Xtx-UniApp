@@ -24,7 +24,7 @@ defineProps<{
 /* 前台类目 */
 .category {
     margin: 20rpx 0 0;
-    padding: 20px 0;
+    padding: 20rpx 0;
     display: flex;
     flex-wrap: wrap;
     min-height: 328rpx;
@@ -35,7 +35,14 @@ defineProps<{
         justify-content: center;
         flex-direction: column;
         align-items: center;
-        box-sizing: border-box;
+
+        // 适配h5
+        a {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
 
         .icon {
             width: 100rpx;
