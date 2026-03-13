@@ -28,6 +28,7 @@ const bannerPicture = ref('')
 const subTypes = ref<SubTypeItem[]>([])
 
 
+// 获取热门推荐数据
 const getHotRecommendData = async () => {
     const res = await getHotRecommendAPI(currentUrlMap!.url)
 
@@ -35,10 +36,27 @@ const getHotRecommendData = async () => {
     subTypes.value = res.result.subTypes
 }
 
-const onScrolltolower = () => {
-    console.log('滚动到底部了');
+const currentSubTypes = ref<SubTypeItem>()
+// 滚到底部了
+const onScrolltolower = async () => {
+    // 分页请求 
+    currentSubTypes.value = subTypes.value[activeIndex.value]
+    console.log(currentSubTypes.value);
+
+    // 增加页数
+    currentSubTypes.value.goodsItems.page++
+
+    // 调用接口
+    const res = await getHotRecommendAPI(currentUrlMap!.url, {
+        subType: currentSubTypes.value?.id,
+        page: currentSubTypes.value.goodsItems.page,
+        pageSize: currentSubTypes.value.goodsItems.pageSize
+    })
+    // 将新数据追加到原有数据后面
+    currentSubTypes.value.goodsItems.items.push(...res.result.subTypes[activeIndex.value].goodsItems.items)
 }
 
+// 页面加载时获取数据
 onLoad(() => {
     getHotRecommendData()
 })
