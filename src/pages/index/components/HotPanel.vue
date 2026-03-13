@@ -14,8 +14,9 @@ defineProps<{
                 <text class="title-text">{{ item.title }}</text>
                 <text class="title-desc">{{ item.alt }}</text>
             </view>
-            <navigator hover-class="none" url="/pages/hot/hot" class="cards">
-                <image class="image" v-for="value in item.pictures" mode="aspectFit" :src="value"></image>
+            <navigator hover-class="none" :url="`/pages/hot/hot?type=${item.type}`" class="cards">
+                <image class="image" v-for="(value, index) in item.pictures" :key="index" mode="aspectFit" :src="value">
+                </image>
             </navigator>
         </view>
     </view>
