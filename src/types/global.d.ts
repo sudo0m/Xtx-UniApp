@@ -16,3 +16,13 @@ export type PageParams = {
     page?: number
     pageSize?: number
 }
+
+export type GoodsItem = {
+    desc: string
+    id: string
+    picture: string
+    price: number
+    orderNum: number
+    name: string
+
+}
