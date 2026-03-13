@@ -25,7 +25,7 @@ uni.setNavigationBarTitle({
 
 const activeIndex = ref(0)
 const bannerPicture = ref('')
-const subTypes = ref<SubTypeItem[]>([])
+const subTypes = ref<(SubTypeItem & { finish?: boolean })[]>([])
 
 
 // 获取热门推荐数据
@@ -36,16 +36,24 @@ const getHotRecommendData = async () => {
     subTypes.value = res.result.subTypes
 }
 
-const currentSubTypes = ref<SubTypeItem>()
+const currentSubTypes = ref<(SubTypeItem & { finish?: boolean })>()
 // 滚到底部了
 const onScrolltolower = async () => {
     // 分页请求 
     currentSubTypes.value = subTypes.value[activeIndex.value]
-    console.log(currentSubTypes.value);
+    if (currentSubTypes.value.goodsItems.page < currentSubTypes.value.goodsItems.pages) {
+        // 还有下一页
+        // 增加页数
+        currentSubTypes.value.goodsItems.page++
 
-    // 增加页数
-    currentSubTypes.value.goodsItems.page++
-
+    } else {
+        // 没有更多了
+        currentSubTypes.value.finish = true
+        return uni.showToast({
+            title: '没有更多了',
+            icon: 'none'
+        })
+    }
     // 调用接口
     const res = await getHotRecommendAPI(currentUrlMap!.url, {
         subType: currentSubTypes.value?.id,
@@ -54,6 +62,7 @@ const onScrolltolower = async () => {
     })
     // 将新数据追加到原有数据后面
     currentSubTypes.value.goodsItems.items.push(...res.result.subTypes[activeIndex.value].goodsItems.items)
+
 }
 
 // 页面加载时获取数据
@@ -91,7 +100,7 @@ onLoad(() => {
                     </view>
                 </navigator>
             </view>
-            <view class="loading-text">正在加载...</view>
+            <view class="loading-text">{{ item.finish ? '没有更多了' : '正在加载...' }}</view>
         </scroll-view>
     </view>
 </template>
