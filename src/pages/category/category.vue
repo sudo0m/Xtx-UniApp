@@ -16,8 +16,6 @@ const categoryTopList = ref<CategoryTopItem[]>([])
 const getCategoryTopData = async () => {
   const res = await getCategoryTopAPI()
   categoryTopList.value = res.result
-  console.log(categoryTopList.value);
-
 }
 
 const subCategoryTopList = computed(() => {
