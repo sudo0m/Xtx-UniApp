@@ -21,6 +21,19 @@ const getGoodsByIdData = async () => {
 
 }
 
+const currentIndex = ref(0)
+const onChange = (ev) => {
+    ev.detail.current // 当前 swiper-item 的 index
+    currentIndex.value = ev.detail.current
+}
+
+const onTapImage = (src: string) => {
+    uni.previewImage({
+        urls: goods.value?.mainPictures || [],
+        current: src
+    })
+}
+
 onLoad(() => {
     getGoodsByIdData()
 })
@@ -32,13 +45,13 @@ onLoad(() => {
         <view class="goods">
             <!-- 商品主图 -->
             <view class="preview">
-                <swiper class="swiper" circular>
+                <swiper class="swiper" circular @change="onChange">
                     <swiper-item v-for="(item, index) in goods?.mainPictures" :key="index">
-                        <image class="image" mode="aspectFit" :src="item" />
+                        <image @tap="onTapImage(item)" class="image" mode="aspectFit" :src="item" />
                     </swiper-item>
                 </swiper>
                 <view class="indicator">
-                    <text class="current">1</text>
+                    <text class="current">{{ currentIndex + 1 }}</text>
                     <text class="split">/</text>
                     <text class="total">{{ goods?.mainPictures.length }}</text>
                 </view>
