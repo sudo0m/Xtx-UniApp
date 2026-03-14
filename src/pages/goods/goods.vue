@@ -3,14 +3,23 @@
 import { ref } from 'vue'
 import { getGoodsByIdAPI } from '@/services/goods';
 import { onLoad } from '@dcloudio/uni-app';
+import ServicePanel from './components/ServicePanel.vue';
 
 import type { GoodsResult } from '@/types/goods'
+import AddressPanel from './components/AddressPanel.vue';
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync()
 
 const query = defineProps<{
     id: string
 }>()
+
+const popup = ref()
+const popupName = ref<'address' | 'service'>()
+const openPopup = (name: typeof popupName.value) => {
+    popupName.value = name
+    popup.value.open()
+}
 
 
 const goods = ref<GoodsResult>()
@@ -73,11 +82,11 @@ onLoad(() => {
                     <text class="label">选择</text>
                     <text class="text ellipsis"> 请选择商品规格 </text>
                 </view>
-                <view class="item arrow">
+                <view class="item arrow" @tap="openPopup('address')">
                     <text class="label">送至</text>
                     <text class="text ellipsis"> 请选择收获地址 </text>
                 </view>
-                <view class="item arrow">
+                <view class="item arrow" @tap="openPopup('service')">
                     <text class="label">服务</text>
                     <text class="text ellipsis"> 无忧退 快速退款 免费包邮 </text>
                 </view>
@@ -139,6 +148,11 @@ onLoad(() => {
             <view class="buynow"> 立即购买 </view>
         </view>
     </view>
+
+    <uni-popup ref="popup" type="bottom" background-color="#fff">
+        <AddressPanel v-if="popupName === 'address'" @close="popup.close()" />
+        <ServicePanel v-if="popupName === 'service'" @close="popup.close()" />
+    </uni-popup>
 </template>
 
 <style lang="scss">
