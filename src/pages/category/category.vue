@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { getCategoryTopAPI } from '@/services/category';
 import { getHomeBannerAPI } from '@/services/home';
 import { onLoad } from '@dcloudio/uni-app';
+import PageSkeletion from './components/PageSkeletion.vue';
 
 import type { CategoryTopItem } from '@/types/category'
 import type { BannerItem } from '@/types/home';
@@ -29,10 +30,11 @@ const getCategoryBannerData = async () => {
   bannerList.value = res.result
 }
 
+const isLoding = ref(true)
+onLoad(async () => {
+  await Promise.all([getCategoryTopData(), getCategoryBannerData()])
 
-onLoad(() => {
-  getCategoryTopData()
-  getCategoryBannerData()
+  isLoding.value = false
 })
 
 </script>
@@ -46,39 +48,42 @@ onLoad(() => {
       </view>
     </view>
     <!-- 分类 -->
-    <view class="categories">
-      <!-- 左侧：一级分类 -->
-      <scroll-view class="primary" scroll-y>
-        <view v-for="(item, index) in categoryTopList" :key="item.id" class="item"
-          :class="{ active: index === activeIndex }" @click="activeIndex = index">
-          <text class="name">{{ item.name }}</text>
-        </view>
-      </scroll-view>
-      <!-- 右侧：二级分类 -->
-      <scroll-view class="secondary" scroll-y>
-        <!-- 焦点图 -->
-        <XtxSwiper class="banner" :list="bannerList" />
-        <!-- 内容区域 -->
-        <view class="panel" v-for="item in subCategoryTopList" :key="item.id">
-          <view class="title">
+    <PageSkeletion v-if="isLoding" />
+    <template v-else>
+      <view class="categories">
+        <!-- 左侧：一级分类 -->
+        <scroll-view class="primary" scroll-y>
+          <view v-for="(item, index) in categoryTopList" :key="item.id" class="item"
+            :class="{ active: index === activeIndex }" @click="activeIndex = index">
             <text class="name">{{ item.name }}</text>
-            <navigator class="more" hover-class="none">全部</navigator>
           </view>
-          <view class="section">
-            <navigator v-for="goods in item.goods" :key="goods.id" class="goods" hover-class="none"
-              :url="`/pages/goods/goods?id=${goods.id}`">
-              <image class="image" :src="goods.picture">
-              </image>
-              <view class="name ellipsis">{{ goods.name }}</view>
-              <view class="price">
-                <text class="symbol">¥</text>
-                <text class="number">{{ goods.price }}</text>
-              </view>
-            </navigator>
+        </scroll-view>
+        <!-- 右侧：二级分类 -->
+        <scroll-view class="secondary" scroll-y>
+          <!-- 焦点图 -->
+          <XtxSwiper class="banner" :list="bannerList" />
+          <!-- 内容区域 -->
+          <view class="panel" v-for="item in subCategoryTopList" :key="item.id">
+            <view class="title">
+              <text class="name">{{ item.name }}</text>
+              <navigator class="more" hover-class="none">全部</navigator>
+            </view>
+            <view class="section">
+              <navigator v-for="goods in item.goods" :key="goods.id" class="goods" hover-class="none"
+                :url="`/pages/goods/goods?id=${goods.id}`">
+                <image class="image" :src="goods.picture">
+                </image>
+                <view class="name ellipsis">{{ goods.name }}</view>
+                <view class="price">
+                  <text class="symbol">¥</text>
+                  <text class="number">{{ goods.price }}</text>
+                </view>
+              </navigator>
+            </view>
           </view>
-        </view>
-      </scroll-view>
-    </view>
+        </scroll-view>
+      </view>
+    </template>
   </view>
 </template>
 
