@@ -1,4 +1,5 @@
 import { http } from '@/utils/http'
+import type { LoginResult } from '@/types/member'
 
 /**
  * 小程序登录 企业版
@@ -9,7 +10,7 @@ import { http } from '@/utils/http'
  * @returns 
  */
 export const postLoginWxMinAPI = ({ code, encryptedData, iv }: { code: string, encryptedData: string, iv: string }) => {
-    return http({
+    return http<LoginResult>({
         method: 'POST',
         url: '/login/wxMin',
         data: {
@@ -27,7 +28,7 @@ export const postLoginWxMinAPI = ({ code, encryptedData, iv }: { code: string, e
  * @returns 
  */
 export const postLoginWxMinSimpleAPI = (phoneNumber: string) => {
-    return http({
+    return http<LoginResult>({
         method: 'POST',
         url: '/login/wxMin/simple',
         data: {

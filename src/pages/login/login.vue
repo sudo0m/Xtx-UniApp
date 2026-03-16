@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onLoad } from '@dcloudio/uni-app';
 import { postLoginWxMinAPI, postLoginWxMinSimpleAPI } from '@/services/login';
+import { useMemberStore } from '@/stores';
+import type { LoginResult } from '@/types/member';
 
 let code = ''
 onLoad(async () => {
@@ -12,19 +14,28 @@ onLoad(async () => {
 const onGetPhoneNumber = async (ev) => {
   const { encryptedData, iv } = ev.detail
   const res = await postLoginWxMinAPI({ encryptedData, iv, code })
-  console.log(res.result);
+  loginSuccess(res.result)
 
 }
 
 // 模拟登录
 const onMockLogin = async () => {
   const res = await postLoginWxMinSimpleAPI('17714577878')
-  console.log(res);
+  loginSuccess(res.result)
+}
+
+const loginSuccess = (profile: LoginResult) => {
+  const memberStore = useMemberStore()
+  memberStore.setProfile(profile)
+  uni.switchTab({
+    url: '/pages/my/my'
+  })
   uni.showToast({
     title: '登陆成功',
     icon: 'success'
   })
 }
+
 </script>
 
 <template>
