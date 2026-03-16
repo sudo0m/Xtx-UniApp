@@ -3,9 +3,9 @@
 import { ref } from 'vue'
 import { getGoodsByIdAPI } from '@/services/goods';
 import { onLoad } from '@dcloudio/uni-app';
-import ServicePanel from './components/ServicePanel.vue';
 
 import type { GoodsResult } from '@/types/goods'
+import ServicePanel from './components/ServicePanel.vue';
 import AddressPanel from './components/AddressPanel.vue';
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync()

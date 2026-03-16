@@ -3,13 +3,14 @@ import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app';
 import { getHomeBannerAPI, getHomeCategoryAPI, getHomeHotMutliAPI, getHomeGoodsGuessLikeAPI } from '@/services/home'
 import type { BannerItem, CategoryItem, HotMutliItem } from '@/types/home'
-import type { XtxGuessInstance } from '@/types/component'
 
 import CustomeNavbar from './components/CustomeNavbar.vue';
 import CategoryPanel from './components/CategoryPanel.vue';
 import HotPanel from './components/HotPanel.vue';
 
 import PageSkeleton from './components/PageSkeleton.vue';
+
+import { useGuessList } from '@/composables/index';
 
 const bannerList = ref<BannerItem[]>([])
 const categoryList = ref<CategoryItem[]>([])
@@ -29,13 +30,7 @@ const getHomeHotMultiData = async () => {
 
 }
 
-// 获取 guesslike 实例
-const guessRef = ref<XtxGuessInstance>()
-// 滚到底部
-const onScrolltolower = () => {
-	guessRef.value?.getMore()
-
-}
+const { guessRef, onScrolltolower } = useGuessList()
 
 const isTriggered = ref(false)
 

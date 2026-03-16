@@ -1,4 +1,4 @@
-import { LoginResult } from '@/types/member'
+import type { LoginResult } from '@/types/member'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 

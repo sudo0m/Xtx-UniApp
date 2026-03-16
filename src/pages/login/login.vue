@@ -25,15 +25,15 @@ const onMockLogin = async () => {
 }
 
 const loginSuccess = (profile: LoginResult) => {
+  // 保存会员信息
   const memberStore = useMemberStore()
   memberStore.setProfile(profile)
-  uni.switchTab({
-    url: '/pages/my/my'
-  })
-  uni.showToast({
-    title: '登陆成功',
-    icon: 'success'
-  })
+  // 成功提示
+  uni.showToast({ icon: 'success', title: '登录成功' })
+  setTimeout(() => {
+    // 页面跳转
+    uni.switchTab({ url: '/pages/my/my' })
+  }, 500)
 }
 
 </script>
