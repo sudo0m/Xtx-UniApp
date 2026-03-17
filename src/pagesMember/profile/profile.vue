@@ -5,6 +5,8 @@ import { ref } from 'vue';
 
 import type { ProfileDetail } from '@/types/member';
 
+const { safeAreaInsets } = uni.getSystemInfoSync()
+
 const profile = ref<ProfileDetail>()
 
 const getMemberProfileData = async () => {
@@ -12,8 +14,42 @@ const getMemberProfileData = async () => {
     profile.value = res.result
 }
 // 获取屏幕边界到安全区域距离
-const { safeAreaInsets } = uni.getSystemInfoSync()
 
+
+// 上传头像
+const onAvatarChange = () => {
+    uni.chooseMedia({
+        count: 1,
+        mediaType: ['image'],
+        success: (res) => {
+            const { tempFilePath } = res.tempFiles[0]
+            uni.uploadFile({
+                url: '',
+                filePath: tempFilePath,
+                name: 'file',
+                success: (success) => {
+                    console.log(success);
+                    if (success.statusCode === 200) {
+                        // 模拟更新头像成功
+                        profile.value!.avatar = tempFilePath
+                        uni.showToast({
+                            title: '上传成功',
+                            icon: 'none'
+                        })
+                    } else {
+                        uni.showToast({
+                            title: '上传失败',
+                            icon: 'none',
+                        })
+                    }
+                },
+            })
+
+        }
+    })
+
+
+}
 
 onLoad(() => {
     getMemberProfileData()
@@ -29,7 +65,7 @@ onLoad(() => {
         </view>
         <!-- 头像 -->
         <view class="avatar">
-            <view class="avatar-content">
+            <view class="avatar-content" @tap="onAvatarChange">
                 <image class="image" :src="profile?.avatar" mode="aspectFill" />
                 <text class="text">点击修改头像</text>
             </view>
