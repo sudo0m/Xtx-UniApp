@@ -1,7 +1,17 @@
-// src/types/member.d.ts
+/** 封装通用信息 */
+type BaseProfile = {
+    /** 用户ID */
+    id: number
+    /** 头像  */
+    avatar: string
+    /** 账户名  */
+    account: string
+    /** 昵称 */
+    nickname?: string
+}
 
 /** 小程序登录 登录用户信息 */
-export type LoginResult = {
+export type LoginResult = BaseProfile & {
     /** 用户ID */
     id: number
     /** 头像  */
@@ -17,15 +27,7 @@ export type LoginResult = {
 }
 
 /** 个人信息 用户详情信息 */
-export type ProfileDetail = {
-    /** 用户ID */
-    id: number
-    /** 头像  */
-    avatar: string
-    /** 账户名  */
-    account: string
-    /** 昵称 */
-    nickname?: string
+export type ProfileDetail = BaseProfile & {
     /** 性别 */
     gender?: Gender
     /** 生日 */
