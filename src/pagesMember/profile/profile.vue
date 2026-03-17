@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { getMemberProfileAPI } from '@/services/profile';
+import { getMemberProfileAPI, putMemberProfileAPI } from '@/services/profile';
 import { onLoad } from '@dcloudio/uni-app';
 import { ref } from 'vue';
+import { useMemberStore } from '@/stores';
+
 
 import type { ProfileDetail } from '@/types/member';
 
 const { safeAreaInsets } = uni.getSystemInfoSync()
 
-const profile = ref<ProfileDetail>()
+// 个人资料 修改 和 提供初始值
+const profile = ref({} as ProfileDetail)
 
+// 获取个人资料数据
 const getMemberProfileData = async () => {
     const res = await getMemberProfileAPI()
     profile.value = res.result
@@ -32,6 +36,8 @@ const onAvatarChange = () => {
                     if (success.statusCode === 200) {
                         // 模拟更新头像成功
                         profile.value!.avatar = tempFilePath
+                        const memberStore = useMemberStore()
+                        memberStore.profile!.avatar = tempFilePath
                         uni.showToast({
                             title: '上传成功',
                             icon: 'none'
@@ -49,6 +55,13 @@ const onAvatarChange = () => {
     })
 
 
+}
+
+// 提交修改
+const onSumbit = () => {
+    putMemberProfileAPI({
+        nickname: profile.value!.nickname
+    })
 }
 
 onLoad(() => {
@@ -80,7 +93,7 @@ onLoad(() => {
                 </view>
                 <view class="form-item">
                     <text class="label">昵称</text>
-                    <input class="input" type="text" placeholder="请填写昵称" :value="profile?.nickname" />
+                    <input class="input" type="text" placeholder="请填写昵称" v-model="profile.nickname" />
                 </view>
                 <view class="form-item">
                     <text class="label">性别</text>
@@ -111,11 +124,11 @@ onLoad(() => {
                 </view>
                 <view class="form-item">
                     <text class="label">职业</text>
-                    <input class="input" type="text" placeholder="请填写职业" :value="profile?.profession" />
+                    <input class="input" type="text" placeholder="请填写职业" v-model="profile.profession" />
                 </view>
             </view>
             <!-- 提交按钮 -->
-            <button class="form-button">保 存</button>
+            <button class="form-button" @tap="onSumbit">保 存</button>
         </view>
     </view>
 </template>
