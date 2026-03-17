@@ -106,6 +106,14 @@
 					"style": {
 						"navigationBarTitleText": "设置"
 					}
+				},
+				{
+					"path": "profile/profile",
+					"style": {
+						"navigationBarTitleText": "个人资料",
+						"navigationBarTextStyle": "white",
+						"navigationStyle": "custom"
+					}
 				}
 			]
 		}
