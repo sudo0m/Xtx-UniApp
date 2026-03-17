@@ -19,6 +19,7 @@ const getMemberProfileData = async () => {
 }
 // 获取屏幕边界到安全区域距离
 
+const memberStore = useMemberStore()
 
 // 上传头像
 const onAvatarChange = () => {
@@ -36,7 +37,7 @@ const onAvatarChange = () => {
                     if (success.statusCode === 200) {
                         // 模拟更新头像成功
                         profile.value!.avatar = tempFilePath
-                        const memberStore = useMemberStore()
+                        // 更新store中的头像数据
                         memberStore.profile!.avatar = tempFilePath
                         uni.showToast({
                             title: '上传成功',
@@ -58,9 +59,17 @@ const onAvatarChange = () => {
 }
 
 // 提交修改
-const onSumbit = () => {
-    putMemberProfileAPI({
+const onSumbit = async () => {
+    const res = await putMemberProfileAPI({
         nickname: profile.value!.nickname
+    })
+
+    memberStore.profile!.nickname = profile.value!.nickname
+
+    uni.navigateBack()
+    uni.showToast({
+        title: '保存成功',
+        icon: 'none'
     })
 }
 
