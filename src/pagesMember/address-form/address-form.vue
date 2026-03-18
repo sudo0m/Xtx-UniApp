@@ -93,8 +93,7 @@ const onSumbit = async () => {
         uni.navigateBack()
         uni.showToast({ icon: 'success', title: '添加成功' })
     } catch (error) {
-        uni.showToast({ icon: 'error', title: '操作失败' })
-
+        uni.showToast({ icon: 'error', title: '请填写完整信息' })
     }
 
 }
