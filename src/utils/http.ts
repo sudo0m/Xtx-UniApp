@@ -50,34 +50,34 @@ export const http = <T>(options: UniApp.RequestOptions) => {
         uni.request({
             ...options,
             success(res) {
-				if(res.statusCode>=200 && res.statusCode<=300){
-					resolve(res.data as Data<T>)
-			
-				}else if (res.statusCode == 401){
-					// 401 错误 -》 清理用户信息，跳转登陆页面
-					const memberStore = useMemberStore();
-					memberStore.clearProfile()
-					uni.navigateTo({
-						url:'/pages/login/login'
-					})
-					uni.showToast({
-						icon:"error",
-						title:(res.data as Data<T>).msg || "请求错误"
-					})
-					reject(res)
-				}else {
-					uni.showToast({
-						icon:"error",
-						title:(res.data).error || "请求错误"
-					})
-					reject(res)
-				}
+                if (res.statusCode >= 200 && res.statusCode <= 300) {
+                    resolve(res.data as Data<T>)
+
+                } else if (res.statusCode == 401) {
+                    // 401 错误 -》 清理用户信息，跳转登陆页面
+                    const memberStore = useMemberStore();
+                    memberStore.clearProfile()
+                    uni.navigateTo({
+                        url: '/pages/login/login'
+                    })
+                    uni.showToast({
+                        icon: "error",
+                        title: (res.data as Data<T>).msg || "请求错误"
+                    })
+                    reject(res)
+                } else {
+                    uni.showToast({
+                        icon: "error",
+                        title: (res.data).error || "请求错误"
+                    })
+                    reject(res)
+                }
             },
             fail(err) {
-				uni.showToast({
-					icon:'error',
-					title:"网络错误，换个网络试试"
-				})
+                uni.showToast({
+                    icon: 'error',
+                    title: `${err.errMsg}`
+                })
                 reject(err)
             }
         })

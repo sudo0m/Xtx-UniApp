@@ -4,6 +4,7 @@ import { onLoad } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 import { useMemberStore } from '@/stores';
 
+import type { Gender } from '@/types/member';
 
 import type { ProfileDetail } from '@/types/member';
 
@@ -60,17 +61,41 @@ const onAvatarChange = () => {
 
 // 提交修改
 const onSumbit = async () => {
+    const { nickname, gender, birthday, profession } = profile.value
+
     const res = await putMemberProfileAPI({
-        nickname: profile.value!.nickname
+        nickname,
+        gender,
+        birthday,
+        profession,
+        provinceCode: fullLocationCode[0],
+        cityCode: fullLocationCode[1],
+        countyCode: fullLocationCode[2],
     })
 
-    memberStore.profile!.nickname = profile.value!.nickname
+    memberStore.profile!.nickname = res.result.nickname
 
     uni.navigateBack()
     uni.showToast({
         title: '保存成功',
         icon: 'none'
     })
+}
+
+// 性别修改
+const onGenderChange = (e: any) => {
+    profile.value.gender = e.detail.value as Gender
+
+}
+
+const onBirthdayChange = (e: any) => {
+    profile.value.birthday = e.detail.value
+}
+
+let fullLocationCode: [string, string, string] = ['', '', '']
+const onFullLocationChange = (e: any) => {
+    profile.value.fullLocation = e.detail.value.join(' ')
+    fullLocationCode = e.detail.code
 }
 
 onLoad(() => {
@@ -106,7 +131,7 @@ onLoad(() => {
                 </view>
                 <view class="form-item">
                     <text class="label">性别</text>
-                    <radio-group>
+                    <radio-group @change="onGenderChange">
                         <label class="radio">
                             <radio value="男" color="#27ba9b" :checked="profile?.gender === '男'" />
                             男
@@ -119,14 +144,16 @@ onLoad(() => {
                 </view>
                 <view class="form-item">
                     <text class="label">生日</text>
-                    <picker class="picker" mode="date" start="1900-01-01" :end="new Date()" :value="profile?.birthday">
+                    <picker @change="onBirthdayChange" class="picker" mode="date" start="1900-01-01" :end="new Date()"
+                        :value="profile?.birthday">
                         <view v-if="profile?.birthday">{{ profile.birthday }}</view>
                         <view class="placeholder" v-else>请选择日期</view>
                     </picker>
                 </view>
                 <view class="form-item">
                     <text class="label">城市</text>
-                    <picker class="picker" mode="region" :value="profile?.fullLocation?.split(' ')">
+                    <picker @change="onFullLocationChange" class="picker" mode="region"
+                        :value="profile?.fullLocation?.split(' ')">
                         <view v-if="profile?.fullLocation">{{ profile.fullLocation }}</view>
                         <view class="placeholder" v-else>请选择城市</view>
                     </picker>
