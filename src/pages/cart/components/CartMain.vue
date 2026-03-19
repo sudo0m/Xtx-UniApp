@@ -151,9 +151,10 @@ onShow(() => {
         <text @tap="onChangeSelectedAll" class="all" :class="{ checked: isSelectedAll }">全选</text>
         <text class="text">合计:</text>
         <text class="amount">{{ selectedCartListMoney }}</text>
-        <view class="button-grounp">
-          <view class="button payment-button" :class="{ disabled: selectedCartListCount === 0 }"> 去结算({{
-            selectedCartListCount
+        <view class="button-grounp" @tap="gotoPayment">
+          <view class="button payment-button" :class="{ disabled: selectedCartListCount === 0 }">
+            去结算({{
+              selectedCartListCount
             }}) </view>
         </view>
       </view>
