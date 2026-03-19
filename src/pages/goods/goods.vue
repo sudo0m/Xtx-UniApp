@@ -2,10 +2,11 @@
 
 import { ref, computed } from 'vue'
 import { getGoodsByIdAPI } from '@/services/goods';
+import { postMemberCartAPI } from '@/services/cart';
 import { onLoad } from '@dcloudio/uni-app';
 
 import type { GoodsResult } from '@/types/goods'
-import type { SkuPopupLocaldata } from '@/components/vk-data-goods-sku-popup/vk-data-goods-sku-popup'
+import type { SkuPopupLocaldata, SkuPopupEvent } from '@/components/vk-data-goods-sku-popup/vk-data-goods-sku-popup'
 
 import ServicePanel from './components/ServicePanel.vue';
 import AddressPanel from './components/AddressPanel.vue';
@@ -25,6 +26,7 @@ const openPopup = (name: typeof popupName.value) => {
 
 
 const goods = ref<GoodsResult>()
+// 获取商品数据
 const getGoodsByIdData = async () => {
     // 调用接口获取数据
     const res = await getGoodsByIdAPI(query.id)
@@ -48,8 +50,22 @@ const getGoodsByIdData = async () => {
     }
 }
 
-const isShowSKU = ref(false)
+// 当前轮播图索引
+const currentIndex = ref(0)
+const onChange = (ev) => {
+    ev.detail.current // 当前 swiper-item 的 index
+    currentIndex.value = ev.detail.current
+}
 
+const onTapImage = (src: string) => {
+    uni.previewImage({
+        urls: goods.value?.mainPictures || [],
+        current: src
+    })
+}
+
+// SKU弹窗数据
+const isShowSKU = ref(false)
 const goodsInfo = ref({} as SkuPopupLocaldata)
 
 // 按钮模式
@@ -78,19 +94,12 @@ const selectArrText = computed(() => {
     return skuPopupRef.value?.selectArr?.join(' ') || '请选择商品规格'
 })
 
-const currentIndex = ref(0)
-const onChange = (ev) => {
-    ev.detail.current // 当前 swiper-item 的 index
-    currentIndex.value = ev.detail.current
+// 加入购物车事件
+const onAddCart = async (ev: SkuPopupEvent) => {
+    await postMemberCartAPI({ skuId: ev._id, count: ev.buy_num })
+    uni.showToast({ title: '添加成功' })
+    isShowSKU.value = false
 }
-
-const onTapImage = (src: string) => {
-    uni.previewImage({
-        urls: goods.value?.mainPictures || [],
-        current: src
-    })
-}
-
 
 
 onLoad(() => {
@@ -100,7 +109,7 @@ onLoad(() => {
 
 <template>
     <vk-data-goods-sku-popup v-model="isShowSKU" :localdata="goodsInfo" :mode="mode" add-cart-background-color="#FFA868"
-        buy-now-background-color="#27BA9B" ref="skuPopupRef" />
+        buy-now-background-color="#27BA9B" ref="skuPopupRef" @add-cart="onAddCart" />
     <scroll-view scroll-y class="viewport">
         <!-- 基本信息 -->
         <view class="goods">
