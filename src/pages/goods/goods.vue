@@ -1,10 +1,12 @@
 <script setup lang="ts">
 
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { getGoodsByIdAPI } from '@/services/goods';
 import { onLoad } from '@dcloudio/uni-app';
 
 import type { GoodsResult } from '@/types/goods'
+import type { SkuPopupLocaldata } from '@/components/vk-data-goods-sku-popup/vk-data-goods-sku-popup'
+
 import ServicePanel from './components/ServicePanel.vue';
 import AddressPanel from './components/AddressPanel.vue';
 // 获取屏幕边界到安全区域距离
@@ -28,7 +30,53 @@ const getGoodsByIdData = async () => {
     const res = await getGoodsByIdAPI(query.id)
     goods.value = res.result
 
+    // 处理sku组件数据
+    goodsInfo.value = {
+        _id: res.result.id,
+        name: res.result.name,
+        goods_thumb: res.result.mainPictures[0],
+        spec_list: res.result.specs.map((v) => ({ name: v.name, list: v.values })),
+        sku_list: res.result.skus.map((v) => ({
+            _id: v.id,
+            goods_id: res.result.id,
+            goods_name: res.result.name,
+            image: v.picture,
+            price: v.price * 100, // 注意：需要乘以 100
+            stock: v.inventory,
+            sku_name_arr: v.specs.map((vv) => vv.valueName),
+        })),
+    }
 }
+
+const isShowSKU = ref(false)
+
+const goodsInfo = ref({} as SkuPopupLocaldata)
+
+// 按钮模式
+enum SkuMode {
+    Both = 1,
+    Cart = 2,
+    Buy = 3,
+}
+
+const mode = ref<SkuMode>(SkuMode.Both)
+
+// 打开SKU弹窗修改按钮模式
+const openSkuPopup = (val: SkuMode) => {
+    // 显示SKU弹窗
+    isShowSKU.value = true
+    // 修改按钮模式
+    mode.value = val
+
+}
+
+// 监听SKU弹窗的加入购物车事件
+// skuPopup Ref实例
+const skuPopupRef = ref()
+
+const selectArrText = computed(() => {
+    return skuPopupRef.value?.selectArr?.join(' ') || '请选择商品规格'
+})
 
 const currentIndex = ref(0)
 const onChange = (ev) => {
@@ -43,12 +91,16 @@ const onTapImage = (src: string) => {
     })
 }
 
+
+
 onLoad(() => {
     getGoodsByIdData()
 })
 </script>
 
 <template>
+    <vk-data-goods-sku-popup v-model="isShowSKU" :localdata="goodsInfo" :mode="mode" add-cart-background-color="#FFA868"
+        buy-now-background-color="#27BA9B" ref="skuPopupRef" />
     <scroll-view scroll-y class="viewport">
         <!-- 基本信息 -->
         <view class="goods">
@@ -78,9 +130,9 @@ onLoad(() => {
 
             <!-- 操作面板 -->
             <view class="action">
-                <view class="item arrow">
+                <view class="item arrow" @tap="openSkuPopup(SkuMode.Both)">
                     <text class="label">选择</text>
-                    <text class="text ellipsis"> 请选择商品规格 </text>
+                    <text class="text ellipsis"> {{ selectArrText }} </text>
                 </view>
                 <view class="item arrow" @tap="openPopup('address')">
                     <text class="label">送至</text>
@@ -144,8 +196,8 @@ onLoad(() => {
             </navigator>
         </view>
         <view class="buttons">
-            <view class="addcart"> 加入购物车 </view>
-            <view class="buynow"> 立即购买 </view>
+            <view class="addcart" @tap="openSkuPopup(SkuMode.Cart)"> 加入购物车 </view>
+            <view class="buynow" @tap="openSkuPopup(SkuMode.Buy)"> 立即购买 </view>
         </view>
     </view>
 
