@@ -30,6 +30,11 @@ const getMemberOrderPreData = async () => {
 
 }
 
+const selectAddress = computed(() => {
+    return memberOrderPreData.value?.userAddresses.find((item) => item.isDefault === 1)
+})
+
+
 onLoad(() => {
     getMemberOrderPreData()
 })
@@ -39,9 +44,10 @@ onLoad(() => {
 <template>
     <scroll-view scroll-y class="viewport">
         <!-- 收货地址 -->
-        <navigator v-if="false" class="shipment" hover-class="none" url="/pagesMember/address/address?from=order">
-            <view class="user"> 张三 13333333333 </view>
-            <view class="address"> 广东省 广州市 天河区 黑马程序员3 </view>
+        <navigator v-if="selectAddress" class="shipment" hover-class="none"
+            url="/pagesMember/address/address?from=order">
+            <view class="user">{{ selectAddress.receiver }} {{ selectAddress.contact }}</view>
+            <view class="address"> {{ selectAddress.fullLocation }} {{ selectAddress.address }}</view>
             <text class="icon icon-right"></text>
         </navigator>
         <navigator v-else class="shipment" hover-class="none" url="/pagesMember/address/address?from=order">
