@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue';
 import type { OrderItem, OrderListParams } from '@/types/order';
 import { getMemberOrderAPI } from '@/services/order';
 import { OrderState, orderStateList } from '@/services/constants';
+import { getPayMockAPI, getPayWxPayMiniPayAPI } from '@/services/pay'
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync()
 
@@ -20,6 +21,27 @@ const orderList = ref<OrderItem[]>()
 const getMemberOrderData = async () => {
     const res = await getMemberOrderAPI(queryParams)
     orderList.value = res.result.items
+}
+
+// 开发环境
+const isDev = import.meta.env.DEV
+// 订单支付
+const onOrderPay = async (id: string) => {
+    // 通过环境变量区分开发环境
+    if (isDev) {
+        // 开发环境：模拟支付，修改订单状态为已支付
+        await getPayMockAPI({ orderId: id })
+    } else {
+        // 生产环境：获取支付参数 + 发起微信支付
+        const res = await getPayWxPayMiniPayAPI({ orderId: id })
+        await wx.requestPayment(res.result)
+    }
+    uni.showToast({
+        title: '支付成功',
+        icon: 'success',
+    })
+    const order = orderList.value.find((o) => o.id === id)
+    order!.orderState = OrderState.DaiFaHuo
 }
 
 onMounted(() => {
@@ -60,7 +82,7 @@ onMounted(() => {
             <view class="action">
                 <!-- 待付款状态：显示去支付按钮 -->
                 <template v-if="item.orderState === OrderState.DaiFuKuan">
-                    <view class="button primary">去支付</view>
+                    <view class="button primary" @tap="onOrderPay(item.id)">去支付</view>
                 </template>
                 <template v-else>
                     <navigator class="button secondary" :url="`/pagesOrder/create/create?orderId=${item.id}`"
