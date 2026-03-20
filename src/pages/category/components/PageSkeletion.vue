@@ -143,6 +143,10 @@
 
 
 <style>
+/* #ifdef H5 */
+@import url('@/components/styles/XtxSwiper.scss');
+/* #endif */
+
 .sk-transparent {
     color: transparent !important;
 }

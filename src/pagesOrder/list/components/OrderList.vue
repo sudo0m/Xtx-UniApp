@@ -150,6 +150,13 @@ onMounted(() => {
         display: flex;
         margin-bottom: 20rpx;
 
+        // #ifdef H5
+        .navigator-wrap {
+            display: flex;
+            margin-bottom: 20rpx;
+        }
+
+        // #endif
         .cover {
             width: 170rpx;
             height: 170rpx;

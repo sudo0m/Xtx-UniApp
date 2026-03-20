@@ -21,35 +21,5 @@ defineProps<{
 </template>
 
 <style lang="scss">
-/* 前台类目 */
-.category {
-    margin: 20rpx 0 0;
-    padding: 20rpx 0;
-    display: flex;
-    flex-wrap: wrap;
-    min-height: 328rpx;
-
-    .category-item {
-        width: 150rpx;
-        display: flex;
-        justify-content: center;
-        flex-direction: column;
-        align-items: center;
-
-        // 适配h5
-        // #ifdef H5
-        .navigator-wrap {
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        // #endif
-        .icon {
-            width: 100rpx;
-            height: 100rpx;
-        }
-    }
-}
+@import url('./styles/CategoryPanel.scss');
 </style>

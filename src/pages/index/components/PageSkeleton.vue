@@ -114,6 +114,15 @@
 </template>
 
 <style>
+/* H5 默认开启scoped */
+/* #ifdef H5 */
+@import url('@/components/styles/XtxSwiper.scss');
+@import url('@/components/styles/XtxGuess.scss');
+@import url('./styles/CategoryPanel.scss');
+@import url('./styles/HotPanel.scss');
+/* #endif */
+
+
 .sk-transparent {
     color: transparent !important;
 }
