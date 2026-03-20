@@ -142,9 +142,9 @@
 </template>
 
 
-<style>
+<style lang="scss">
 /* #ifdef H5 */
-@import url('@/components/styles/XtxSwiper.scss');
+@use '@/components/styles/XtxSwiper.scss' as *;
 /* #endif */
 
 .sk-transparent {

@@ -21,5 +21,5 @@ defineProps<{
 </template>
 
 <style lang="scss">
-@import url('./styles/CategoryPanel.scss');
+@use './styles/CategoryPanel.scss' as *;
 </style>

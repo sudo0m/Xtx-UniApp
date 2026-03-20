@@ -76,5 +76,5 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-@import url('./styles/XtxGuess.scss');
+@use '@/components/styles/XtxGuess.scss' as *;
 </style>

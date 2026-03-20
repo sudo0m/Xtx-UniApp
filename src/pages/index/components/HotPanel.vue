@@ -23,5 +23,5 @@ defineProps<{
 </template>
 
 <style lang="scss">
-@import url('./styles/HotPanel.scss');
+@use './styles/HotPanel.scss' as *;
 </style>

@@ -29,5 +29,5 @@ const props = defineProps<{
 </template>
 
 <style lang="scss">
-@import url('./styles/XtxSwiper.scss');
+@use './styles/XtxSwiper.scss' as *;
 </style>

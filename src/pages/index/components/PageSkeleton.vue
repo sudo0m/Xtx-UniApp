@@ -113,13 +113,13 @@
     </view>
 </template>
 
-<style>
+<style lang="scss">
 /* H5 默认开启scoped */
 /* #ifdef H5 */
-@import url('@/components/styles/XtxSwiper.scss');
-@import url('@/components/styles/XtxGuess.scss');
-@import url('./styles/CategoryPanel.scss');
-@import url('./styles/HotPanel.scss');
+@use '@/components/styles/XtxSwiper.scss' as *;
+@use '@/components/styles/XtxGuess.scss' as *;
+@use './styles/CategoryPanel.scss' as *;
+@use './styles/HotPanel.scss' as *;
 /* #endif */
 
 
