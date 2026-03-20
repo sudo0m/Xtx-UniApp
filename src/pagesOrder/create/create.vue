@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { getMemberOrderPreAPI, getMemberOrderPreNowAPI, postMemberOrderAPI } from '@/services/order'
+import { getMemberOrderPreAPI, getMemberOrderPreNowAPI, postMemberOrderAPI, getMemberOrderRepurchaseByIdAPI } from '@/services/order'
 import { onLoad } from '@dcloudio/uni-app'
 
 import { useAddressStore } from '@/stores/modules/address'
@@ -13,6 +13,7 @@ const { safeAreaInsets } = uni.getSystemInfoSync()
 const query = defineProps<{
     skuId?: string
     count?: string
+    orderId?: string
 }>()
 
 // 订单备注
@@ -41,6 +42,10 @@ const getMemberOrderPreData = async () => {
             count: query.count,
             skuId: query.skuId,
         })
+        memberOrderPreData.value = res.result
+    } else if (query.orderId) {
+        // 再次购买
+        const res = await getMemberOrderRepurchaseByIdAPI(query.orderId)
         memberOrderPreData.value = res.result
     } else {
         // 调用预付订单 API
