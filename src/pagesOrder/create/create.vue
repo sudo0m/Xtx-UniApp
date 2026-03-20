@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { getMemberOrderPreAPI } from '@/services/order'
+import { getMemberOrderPreAPI, getMemberOrderPreNowAPI, postMemberOrderAPI } from '@/services/order'
 import { onLoad } from '@dcloudio/uni-app'
+
+import { useAddressStore } from '@/stores/modules/address'
 
 import type { OrderPreResult } from '@/types/order'
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync()
+
+// 页面参数
+const query = defineProps<{
+    skuId?: string
+    count?: string
+}>()
+
 // 订单备注
 const buyerMessage = ref('')
 // 配送时间
@@ -25,15 +34,46 @@ const onChangeDelivery = (ev) => {
 
 const memberOrderPreData = ref<OrderPreResult>()
 const getMemberOrderPreData = async () => {
-    const res = await getMemberOrderPreAPI()
-    memberOrderPreData.value = res.result
-
+    // 是否有立即购买参数
+    if (query.count && query.skuId) {
+        // 调用立即购买 API
+        const res = await getMemberOrderPreNowAPI({
+            count: query.count,
+            skuId: query.skuId,
+        })
+        memberOrderPreData.value = res.result
+    } else {
+        // 调用预付订单 API
+        const res = await getMemberOrderPreAPI()
+        memberOrderPreData.value = res.result
+    }
 }
 
+// 选中地址
+const addressStore = useAddressStore()
 const selectAddress = computed(() => {
-    return memberOrderPreData.value?.userAddresses.find((item) => item.isDefault === 1)
+    return addressStore.selectedAddress || memberOrderPreData.value?.userAddresses.find((item) => item.isDefault === 1)
 })
 
+// 提交订单
+const onOrderSubmit = async () => {
+    //没有收货地址提醒
+    if (!selectAddress.value?.id) {
+        return uni.showToast({ icon: 'none', title: '请选择收货地址' })
+    }
+    // 发送请求
+    const res = await postMemberOrderAPI({
+        addressId: selectAddress.value?.id,
+        buyerMessage: buyerMessage.value,
+        deliveryTimeType: activeDelivery.value.type,
+        goods: memberOrderPreData.value!.goods.map((v) => ({ count: v.count, skuId: v.skuId })),
+        payChannel: 2,
+        payType: 1,
+    })
+    // 关闭当前页面，跳转到订单详情，传递订单id
+    uni.redirectTo({ url: `/pagesOrder/detail/detail?id=${res.result.id}` })
+
+}
 
 onLoad(() => {
     getMemberOrderPreData()
@@ -104,7 +144,7 @@ onLoad(() => {
         <view class="total-pay symbol">
             <text class="number">{{ memberOrderPreData?.summary.totalPayPrice }}</text>
         </view>
-        <view class="button" :class="{ disabled: true }"> 提交订单 </view>
+        <view @tap="onOrderSubmit" class="button" :class="{ disabled: false }"> 提交订单 </view>
     </view>
 </template>
 

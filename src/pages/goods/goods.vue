@@ -101,6 +101,11 @@ const onAddCart = async (ev: SkuPopupEvent) => {
     isShowSKU.value = false
 }
 
+// 立即购买事件
+const onBuyNow = (ev: SkuPopupEvent) => {
+    uni.navigateTo({ url: `/pagesOrder/create/create?skuId=${ev._id}&count=${ev.buy_num}` })
+
+}
 
 onLoad(() => {
     getGoodsByIdData()
@@ -109,7 +114,7 @@ onLoad(() => {
 
 <template>
     <vk-data-goods-sku-popup v-model="isShowSKU" :localdata="goodsInfo" :mode="mode" add-cart-background-color="#FFA868"
-        buy-now-background-color="#27BA9B" ref="skuPopupRef" @add-cart="onAddCart" />
+        buy-now-background-color="#27BA9B" ref="skuPopupRef" @add-cart="onAddCart" @buy-now="onBuyNow" />
     <scroll-view scroll-y class="viewport">
         <!-- 基本信息 -->
         <view class="goods">

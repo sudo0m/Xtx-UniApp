@@ -9,7 +9,6 @@ const query = defineProps<{
 }>()
 
 const getMemberAddressByIdData = async () => {
-    console.log(query.id);
 
     // 有 id 才调用接口
     if (query.id) {
