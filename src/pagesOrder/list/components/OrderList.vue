@@ -36,7 +36,7 @@ onMounted(() => {
                 <!-- 订单状态文字 -->
                 <text>{{ orderStateList[item.orderState].text }}</text>
                 <!-- 待评价/已完成/已取消 状态: 展示删除订单 -->
-                <text class="icon-delete"></text>
+                <text class="icon-delete" v-if="orderState >= OrderState.DaiPingJia">删除订单</text>
             </view>
             <!-- 商品信息，点击商品跳转到订单详情，不是商品详情 -->
             <navigator v-for="sku in item.skus" :key="sku.id" class="goods"
