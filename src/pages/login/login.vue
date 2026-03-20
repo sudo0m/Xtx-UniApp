@@ -4,6 +4,7 @@ import { postLoginWxMinAPI, postLoginWxMinSimpleAPI } from '@/services/login';
 import { useMemberStore } from '@/stores';
 import type { LoginResult } from '@/types/member';
 
+// #ifdef MP-WEIXIN
 let code = ''
 onLoad(async () => {
   const res = await wx.login()
@@ -17,6 +18,7 @@ const onGetPhoneNumber = async (ev) => {
   loginSuccess(res.result)
 
 }
+// #endif
 
 // 模拟登录
 const onMockLogin = async () => {
@@ -45,15 +47,18 @@ const loginSuccess = (profile: LoginResult) => {
     </view>
     <view class="login">
       <!-- 网页端表单登录 -->
-      <!-- <input class="input" type="text" placeholder="请输入用户名/手机号码" /> -->
-      <!-- <input class="input" type="text" password placeholder="请输入密码" /> -->
-      <!-- <button class="button phone">登录</button> -->
-
+      <!-- #ifdef H5 -->
+      <input class="input" type="text" placeholder="请输入用户名/手机号码" />
+      <input class="input" type="text" password placeholder="请输入密码" />
+      <button class="button phone">登录</button>
+      <!--  #endif -->
       <!-- 小程序端授权登录 -->
+      <!-- #ifdef MP-WEIXIN -->
       <button class="button phone" open-type="getPhoneNumber" @getphonenumber="onGetPhoneNumber">
         <text class="icon icon-phone"></text>
         手机号快捷登录
       </button>
+      <!-- #endif -->
       <view class="extra">
         <view class="caption">
           <text>其他登录方式</text>

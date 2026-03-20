@@ -48,6 +48,12 @@
     },
     /* 快应用特有相关 */
     "quickapp": {},
+    // H5平台特有相关
+    "h5": {
+        "router": {
+            "base": "./"
+        }
+    },
     /* 小程序特有相关 */
     "mp-weixin": {
         "appid": "wxdf60a8ce0cd4b910",

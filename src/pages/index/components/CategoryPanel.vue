@@ -37,13 +37,15 @@ defineProps<{
         align-items: center;
 
         // 适配h5
-        a {
+        // #ifdef H5
+        .navigator-wrap {
             display: flex;
             justify-content: center;
             flex-direction: column;
             align-items: center;
         }
 
+        // #endif
         .icon {
             width: 100rpx;
             height: 100rpx;
